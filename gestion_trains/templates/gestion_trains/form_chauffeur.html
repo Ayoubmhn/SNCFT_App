@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}{{ titre }} — SNCFT{% endblock %}
+{% block content %}
+<style>
+    .form-wrapper { max-width: 500px; margin: 50px auto; padding: 0 20px; }
+    .form-card { background: white; border-radius: 16px; padding: 40px;
+                 box-shadow: 0 4px 25px rgba(0,0,0,0.09); }
+    .form-card h2 { color: var(--green-dark); margin-bottom: 25px;
+                    padding-bottom: 12px; border-bottom: 2px solid var(--bg); }
+    .form-actions { display: flex; gap: 12px; margin-top: 25px; }
+</style>
+<div class="form-wrapper">
+    <div class="form-card">
+        <h2>👨‍✈️ {{ titre }}</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="form-group">
+                <label>{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                <small style="color:#ef4444;">{{ field.errors.0 }}</small>
+                {% endif %}
+            </div>
+            {% endfor %}
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">💾 Enregistrer</button>
+                <a href="{% url 'admin_custom' %}" class="btn" style="background:#f3f4f6; color:#374151;">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

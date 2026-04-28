@@ -1,0 +1,207 @@
+{% extends 'base.html' %}
+{% block title %}Créer un compte — SNCFT{% endblock %}
+{% block content %}
+<style>
+    .auth-wrapper {
+        min-height: calc(100vh - 65px);
+        display: flex; align-items: center; justify-content: center;
+        padding: 40px 20px;
+        background: linear-gradient(135deg, #f0f4f3 0%, #e8f5f0 100%);
+    }
+    .auth-box {
+        display: flex; width: 100%; max-width: 950px;
+        background: white; border-radius: 20px;
+        box-shadow: 0 15px 50px rgba(0,0,0,0.12); overflow: hidden;
+    }
+    /* Panneau gauche */
+    .auth-left {
+        width: 40%; background: linear-gradient(160deg, #003d29, #005b3e, #007d54);
+        padding: 50px 35px; display: flex; flex-direction: column;
+        justify-content: center; color: white;
+    }
+    .auth-left .logo { font-size: 3em; margin-bottom: 20px; }
+    .auth-left h2 { font-size: 1.6em; font-weight: 800; margin-bottom: 12px; }
+    .auth-left p { opacity: 0.8; line-height: 1.7; font-size: 0.9em; }
+    .auth-left .steps { margin-top: 30px; display: flex; flex-direction: column; gap: 14px; }
+    .auth-left .step {
+        display: flex; align-items: flex-start; gap: 12px;
+        font-size: 0.88em; opacity: 0.9;
+    }
+    .step-num {
+        background: rgba(255,255,255,0.2); border-radius: 50%;
+        width: 24px; height: 24px; display: flex; align-items: center;
+        justify-content: center; font-weight: 800; font-size: 0.85em; flex-shrink: 0;
+    }
+    /* Panneau droit */
+    .auth-right { flex: 1; padding: 45px 40px; overflow-y: auto; }
+    .auth-right h2 { color: #003d29; font-size: 1.6em; font-weight: 800; margin-bottom: 5px; }
+    .auth-right .subtitle { color: #6b7280; font-size: 0.9em; margin-bottom: 28px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    @media(max-width:500px){ .form-row { grid-template-columns: 1fr; } }
+
+    .help-text { font-size: 0.78em; color: #9ca3af; margin-top: 4px; }
+    .error-text { font-size: 0.78em; color: #ef4444; margin-top: 4px; }
+
+    .btn-full {
+        width: 100%; padding: 13px; font-size: 1em; border-radius: 10px;
+        background: #005b3e; color: white; border: none;
+        font-weight: 700; cursor: pointer; transition: background 0.2s; margin-top: 10px;
+    }
+    .btn-full:hover { background: #003d29; }
+
+    .error-banner {
+        background: #fee2e2; color: #991b1b; padding: 10px 15px;
+        border-radius: 8px; margin-bottom: 20px; font-size: 0.88em;
+        border-left: 4px solid #ef4444;
+    }
+    .login-link {
+        text-align: center; margin-top: 18px; font-size: 0.9em; color: #6b7280;
+    }
+    .login-link a { color: #005b3e; font-weight: 700; text-decoration: none; }
+    .login-link a:hover { text-decoration: underline; }
+    .divider { border: none; border-top: 1px solid #f3f4f6; margin: 18px 0; }
+
+    /* Password strength */
+    .strength-bar { height: 4px; border-radius: 4px; margin-top: 6px; background: #f3f4f6; overflow: hidden; }
+    .strength-fill { height: 100%; width: 0%; border-radius: 4px; transition: width 0.3s, background 0.3s; }
+
+    @media(max-width: 700px){
+        .auth-box { flex-direction: column; }
+        .auth-left { width: 100%; padding: 30px; }
+        .auth-right { padding: 30px; }
+    }
+</style>
+
+<div class="auth-wrapper">
+    <div class="auth-box">
+        <!-- GAUCHE -->
+        <div class="auth-left">
+            <div class="logo">👤</div>
+            <h2>Rejoignez la communauté SNCFT</h2>
+            <p>Créez votre compte gratuit et accédez à tous les services du Métro du Sahel.</p>
+            <div class="steps">
+                <div class="step">
+                    <span class="step-num">1</span>
+                    <span>Remplissez le formulaire d'inscription</span>
+                </div>
+                <div class="step">
+                    <span class="step-num">2</span>
+                    <span>Connectez-vous automatiquement</span>
+                </div>
+                <div class="step">
+                    <span class="step-num">3</span>
+                    <span>Accédez à votre espace voyageur</span>
+                </div>
+                <div class="step">
+                    <span class="step-num">4</span>
+                    <span>Participez au chat communautaire</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- DROITE -->
+        <div class="auth-right">
+            <h2>Créer un compte</h2>
+            <p class="subtitle">Inscription gratuite — accès immédiat</p>
+
+            {% if messages %}
+                {% for message in messages %}
+                <div class="error-banner">⚠️ {{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post" id="registerForm">
+                {% csrf_token %}
+
+                <!-- Nom d'utilisateur -->
+                <div class="form-group">
+                    <label>Nom d'utilisateur <span style="color:#ef4444;">*</span></label>
+                    <input type="text" name="username" class="form-input"
+                           placeholder="Choisissez un identifiant" required
+                           value="{{ form.username.value|default:'' }}">
+                    {% if form.username.errors %}
+                        <div class="error-text">⚠️ {{ form.username.errors.0 }}</div>
+                    {% else %}
+                        <div class="help-text">Lettres, chiffres et @/./+/-/_ uniquement.</div>
+                    {% endif %}
+                </div>
+
+                <!-- Email -->
+                <div class="form-group" style="margin-top:14px;">
+                    <label>Adresse email <span style="color:#ef4444;">*</span></label>
+                    <input type="email" name="email" class="form-input"
+                           placeholder="votre@email.com" required
+                           value="{{ form.email.value|default:'' }}">
+                    {% if form.email.errors %}
+                        <div class="error-text">⚠️ {{ form.email.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Mots de passe -->
+                <div class="form-row" style="margin-top:14px;">
+                    <div class="form-group">
+                        <label>Mot de passe <span style="color:#ef4444;">*</span></label>
+                        <input type="password" name="password1" id="password1"
+                               class="form-input" placeholder="••••••••" required>
+                        <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+                        {% if form.password1.errors %}
+                            <div class="error-text">⚠️ {{ form.password1.errors.0 }}</div>
+                        {% else %}
+                            <div class="help-text">8 caractères minimum.</div>
+                        {% endif %}
+                    </div>
+                    <div class="form-group">
+                        <label>Confirmer le mot de passe <span style="color:#ef4444;">*</span></label>
+                        <input type="password" name="password2" id="password2"
+                               class="form-input" placeholder="••••••••" required>
+                        <div class="help-text" id="matchMsg"></div>
+                        {% if form.password2.errors %}
+                            <div class="error-text">⚠️ {{ form.password2.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-full">🚀 Créer mon compte</button>
+            </form>
+
+            <hr class="divider">
+            <div class="login-link">
+                Déjà un compte ? <a href="{% url 'login' %}">Se connecter →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Barre de force du mot de passe
+    const pwd = document.getElementById('password1');
+    const fill = document.getElementById('strengthFill');
+    const pwd2 = document.getElementById('password2');
+    const matchMsg = document.getElementById('matchMsg');
+
+    pwd.addEventListener('input', () => {
+        const v = pwd.value;
+        let score = 0;
+        if (v.length >= 8) score++;
+        if (/[A-Z]/.test(v)) score++;
+        if (/[0-9]/.test(v)) score++;
+        if (/[^A-Za-z0-9]/.test(v)) score++;
+        const colors = ['#ef4444', '#f59e0b', '#3b82f6', '#10b981'];
+        const widths = ['25%', '50%', '75%', '100%'];
+        fill.style.width = v.length ? widths[score - 1] || '10%' : '0%';
+        fill.style.background = v.length ? colors[score - 1] || '#ef4444' : '';
+    });
+
+    // Vérification correspondance
+    pwd2.addEventListener('input', () => {
+        if (pwd2.value === pwd.value) {
+            matchMsg.textContent = '✅ Les mots de passe correspondent';
+            matchMsg.style.color = '#10b981';
+        } else {
+            matchMsg.textContent = '❌ Les mots de passe ne correspondent pas';
+            matchMsg.style.color = '#ef4444';
+        }
+    });
+</script>
+{% endblock %}

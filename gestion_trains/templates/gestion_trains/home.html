@@ -1,0 +1,193 @@
+{% extends 'base.html' %}
+{% block title %}SNCFT — Métro du Sahel{% endblock %}
+{% block content %}
+<style>
+    .hero {
+        background: linear-gradient(135deg, #003d29 0%, #005b3e 60%, #007d54 100%);
+        color: white; padding: 80px 40px; text-align: center;
+    }
+    .hero h1 { font-size: 2.8em; font-weight: 900; margin-bottom: 15px; }
+    .hero p  { font-size: 1.15em; opacity: 0.85; max-width: 650px; margin: 0 auto 35px; }
+    .hero-btns { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+    .hero-btns a {
+        padding: 14px 32px; border-radius: 50px; font-weight: 700;
+        text-decoration: none; font-size: 1em; transition: transform 0.2s;
+    }
+    .hero-btns a:hover { transform: translateY(-2px); }
+    .btn-h1 { background: var(--orange); color: white; }
+    .btn-h2 { background: rgba(255,255,255,0.15); color: white; border: 2px solid rgba(255,255,255,0.4); }
+
+    /* STATUS STRIP */
+    .strip { background: #003d29; padding: 12px 40px; display: flex; gap: 25px; overflow-x: auto; }
+    .strip-item { display: flex; align-items: center; gap: 8px; white-space: nowrap; color: white; font-size: 0.88em; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot-g { background: #10b981; animation: pulse 1.5s infinite; }
+    .dot-o { background: #fca311; }
+    .dot-r { background: #ef4444; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+    /* SECTIONS */
+    .section { padding: 55px 40px; max-width: 1200px; margin: 0 auto; }
+    .section-title {
+        font-size: 1.6em; font-weight: 800; color: #003d29;
+        margin-bottom: 28px; padding-bottom: 10px;
+        border-bottom: 3px solid var(--orange); display: inline-block;
+    }
+
+    /* ACTUALITÉS */
+    .actu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+    .actu-card {
+        background: white; border-radius: 12px; padding: 25px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        border-left: 5px solid var(--green); transition: transform 0.2s;
+    }
+    .actu-card:hover { transform: translateY(-4px); }
+    .actu-card.ALERTE  { border-left-color: #ef4444; }
+    .actu-card.TRAVAUX { border-left-color: #f59e0b; }
+    .actu-card.PROMO   { border-left-color: #8b5cf6; }
+    .badge {
+        display: inline-block; padding: 3px 10px; border-radius: 20px;
+        font-size: 0.75em; font-weight: 700; margin-bottom: 10px;
+    }
+    .badge-INFO    { background: #d1fae5; color: #065f46; }
+    .badge-ALERTE  { background: #fee2e2; color: #991b1b; }
+    .badge-TRAVAUX { background: #fef3c7; color: #92400e; }
+    .badge-PROMO   { background: #ede9fe; color: #5b21b6; }
+    .actu-card h3  { font-size: 1.05em; margin-bottom: 8px; }
+    .actu-card p   { color: var(--gray); font-size: 0.9em; line-height: 1.6; }
+    .actu-date     { color: #9ca3af; font-size: 0.78em; margin-top: 10px; }
+    .no-actu       { text-align: center; padding: 40px; background: white; border-radius: 12px; color: var(--gray); }
+
+    /* MINI TRAINS */
+    .mini-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px; }
+    .mini-card {
+        background: white; border-radius: 10px; padding: 18px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; gap: 12px;
+    }
+    .mini-icon { font-size: 1.8em; }
+    .mini-card h4 { font-size: 0.95em; margin-bottom: 4px; }
+    .mini-card p  { color: var(--gray); font-size: 0.82em; }
+    .badge-statut { padding: 2px 8px; border-radius: 20px; font-size: 0.75em; font-weight: 700; }
+    .badge-A_L_HEURE { background: #d1fae5; color: #065f46; }
+    .badge-EN_RETARD  { background: #fef3c7; color: #92400e; }
+    .badge-ANNULE     { background: #fee2e2; color: #991b1b; }
+
+    /* FEATURES */
+    .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+    .feat-card {
+        background: white; border-radius: 12px; padding: 30px 20px;
+        text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.06); transition: transform 0.2s;
+    }
+    .feat-card:hover { transform: translateY(-4px); }
+    .feat-icon { font-size: 2.4em; margin-bottom: 12px; }
+    .feat-card h3 { color: #003d29; margin-bottom: 8px; }
+    .feat-card p  { color: var(--gray); font-size: 0.87em; }
+    .feat-card a  { display: inline-block; margin-top: 14px; color: var(--green); font-weight: 700; text-decoration: none; }
+    .bg-white { background: white; }
+</style>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>🚆 Métro du Sahel</h1>
+    <p>Suivez vos métros en temps réel entre Sousse, Monastir et Mahdia. Actualités, alertes et espace communautaire.</p>
+    <div class="hero-btns">
+    <a href="{% url 'suivi_trains' %}" class="btn-h1">📍 Suivre les Métros</a>
+    {% if user.is_authenticated %}
+        <a href="{% url 'chat_public' %}" class="btn-h2">💬 Rejoindre le Chat</a>
+    {% else %}
+        <a href="{% url 'login' %}" class="btn-h2">🔐 Se connecter</a>
+        <a href="{% url 'register' %}" style="padding:14px 32px; border-radius:50px; font-weight:700; text-decoration:none; font-size:1em; background:rgba(255,255,255,0.9); color:#005b3e; transition:transform 0.2s;">✨ S'inscrire</a>
+    {% endif %}
+</div>
+</div>
+
+<!-- STATUS STRIP -->
+<div class="strip">
+    {% for train in trains %}
+    <div class="strip-item">
+        <span class="dot {% if train.statut == 'A_L_HEURE' %}dot-g{% elif train.statut == 'EN_RETARD' %}dot-o{% else %}dot-r{% endif %}"></span>
+        Métro {{ train.numero }} — {{ train.get_statut_display }}
+    </div>
+    {% empty %}
+    <div class="strip-item"><span class="dot dot-g"></span> Réseau opérationnel</div>
+    {% endfor %}
+</div>
+
+<!-- ACTUALITÉS -->
+<div class="section">
+    <div class="section-title">📢 Actualités &amp; Publications</div>
+    {% if actualites %}
+    <div class="actu-grid">
+        {% for actu in actualites %}
+        <div class="actu-card {{ actu.categorie }}">
+            <span class="badge badge-{{ actu.categorie }}">{{ actu.get_categorie_display }}</span>
+            <h3>{{ actu.titre }}</h3>
+            <p>{{ actu.contenu|truncatechars:150 }}</p>
+            <div class="actu-date">🕐 {{ actu.date_publication|date:"d/m/Y H:i" }}</div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="no-actu">📭 Aucune actualité pour le moment.</div>
+    {% endif %}
+</div>
+
+<!-- APERÇU MÉTROS -->
+{% if trains %}
+<div style="background: white; padding: 55px 40px;">
+    <div style="max-width:1200px; margin:0 auto;">
+        <div class="section-title">🚉 État du Réseau (aperçu)</div>
+        <div class="mini-grid">
+            {% for train in trains %}
+            <div class="mini-card">
+                <div class="mini-icon">🚆</div>
+                <div>
+                    <h4>Métro {{ train.numero }}</h4>
+                    <p>{{ train.get_gare_depart_display }} ➔ {{ train.get_gare_arrivee_display }}</p>
+                    <span class="badge-statut badge-{{ train.statut }}">{{ train.get_statut_display }}</span>
+                    {% if train.retard_minutes > 0 %}
+                    <span style="color:#f59e0b; font-size:0.8em; margin-left:5px;">+{{ train.retard_minutes }} min</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div style="text-align:center; margin-top:25px;">
+            <a href="{% url 'suivi_trains' %}" class="btn btn-primary">Voir tous les métros →</a>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- SERVICES -->
+<div class="section">
+    <div class="section-title">🛠 Nos Services</div>
+    <div class="feat-grid">
+        <div class="feat-card">
+            <div class="feat-icon">📍</div>
+            <h3>Suivi en direct</h3>
+            <p>Position et statut de chaque métro en temps réel.</p>
+            <a href="{% url 'suivi_trains' %}">Accéder →</a>
+        </div>
+        <div class="feat-card">
+            <div class="feat-icon">💬</div>
+            <h3>Chat Communautaire</h3>
+            <p>Posez vos questions et échangez avec d'autres voyageurs.</p>
+            {% if user.is_authenticated %}<a href="{% url 'chat_public' %}">Rejoindre →</a>
+            {% else %}<a href="{% url 'login' %}">Se connecter →</a>{% endif %}
+        </div>
+        <div class="feat-card">
+            <div class="feat-icon">🔔</div>
+            <h3>Alertes &amp; Infos</h3>
+            <p>Perturbations, travaux et promotions SNCFT.</p>
+            <a href="{% url 'home' %}">Voir →</a>
+        </div>
+        <div class="feat-card">
+            <div class="feat-icon">🗺️</div>
+            <h3>Ligne Sahel</h3>
+            <p>Sousse ↔ Monastir ↔ Mahdia, toutes les gares.</p>
+            <a href="{% url 'suivi_trains' %}">Explorer →</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

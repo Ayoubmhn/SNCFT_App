@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block title %}Connexion — SNCFT{% endblock %}
+{% block content %}
+<style>
+    .auth-wrapper {
+        min-height: calc(100vh - 65px);
+        display: flex; align-items: center; justify-content: center;
+        padding: 40px 20px;
+        background: linear-gradient(135deg, #f0f4f3 0%, #e8f5f0 100%);
+    }
+    .auth-box {
+        display: flex; width: 100%; max-width: 900px;
+        background: white; border-radius: 20px;
+        box-shadow: 0 15px 50px rgba(0,0,0,0.12); overflow: hidden;
+    }
+    /* Panneau gauche décoratif */
+    .auth-left {
+        width: 45%; background: linear-gradient(160deg, #003d29, #005b3e, #007d54);
+        padding: 50px 40px; display: flex; flex-direction: column;
+        justify-content: center; color: white;
+    }
+    .auth-left .logo { font-size: 3.5em; margin-bottom: 20px; }
+    .auth-left h2 { font-size: 1.8em; font-weight: 800; margin-bottom: 12px; }
+    .auth-left p { opacity: 0.8; line-height: 1.7; font-size: 0.95em; }
+    .auth-left .features { margin-top: 30px; display: flex; flex-direction: column; gap: 12px; }
+    .auth-left .feat { display: flex; align-items: center; gap: 10px; font-size: 0.9em; opacity: 0.9; }
+    /* Panneau droit formulaire */
+    .auth-right { flex: 1; padding: 50px 40px; }
+    .auth-right h2 { color: #003d29; font-size: 1.6em; font-weight: 800; margin-bottom: 5px; }
+    .auth-right .subtitle { color: #6b7280; font-size: 0.9em; margin-bottom: 30px; }
+    .btn-full {
+        width: 100%; padding: 13px; font-size: 1em; border-radius: 10px;
+        background: #005b3e; color: white; border: none;
+        font-weight: 700; cursor: pointer; transition: background 0.2s; margin-top: 8px;
+    }
+    .btn-full:hover { background: #003d29; }
+    .error-msg {
+        background: #fee2e2; color: #991b1b; padding: 10px 15px;
+        border-radius: 8px; margin-bottom: 20px; font-size: 0.88em;
+        border-left: 4px solid #ef4444;
+    }
+    .register-link {
+        text-align: center; margin-top: 20px; font-size: 0.9em; color: #6b7280;
+    }
+    .register-link a { color: #005b3e; font-weight: 700; text-decoration: none; }
+    .register-link a:hover { text-decoration: underline; }
+    .divider { border: none; border-top: 1px solid #f3f4f6; margin: 20px 0; }
+    @media(max-width: 650px){
+        .auth-box { flex-direction: column; }
+        .auth-left { width: 100%; padding: 30px; }
+        .auth-right { padding: 30px; }
+    }
+</style>
+
+<div class="auth-wrapper">
+    <div class="auth-box">
+        <!-- GAUCHE -->
+        <div class="auth-left">
+            <div class="logo">🚆</div>
+            <h2>SNCFT<br>Métro du Sahel</h2>
+            <p>Votre portail officiel pour suivre les métros entre Sousse, Monastir et Mahdia.</p>
+            <div class="features">
+                <div class="feat">✅ Suivi en temps réel</div>
+                <div class="feat">📢 Actualités et alertes</div>
+                <div class="feat">💬 Chat communautaire</div>
+                <div class="feat">👤 Espace voyageur personnel</div>
+            </div>
+        </div>
+        <!-- DROITE -->
+        <div class="auth-right">
+            <h2>Bon retour !</h2>
+            <p class="subtitle">Connectez-vous à votre espace SNCFT</p>
+
+            {% if messages %}
+                {% for message in messages %}
+                <div class="error-msg">⚠️ {{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>Nom d'utilisateur</label>
+                    <input type="text" name="username" class="form-input"
+                           placeholder="Votre identifiant" required autofocus>
+                </div>
+                <div class="form-group" style="margin-top: 16px;">
+                    <label>Mot de passe</label>
+                    <input type="password" name="password" class="form-input"
+                           placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-full">🔐 Se connecter</button>
+            </form>
+
+            <hr class="divider">
+            <div class="register-link">
+                Pas encore de compte ?
+                <a href="{% url 'register' %}">Créer un compte →</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

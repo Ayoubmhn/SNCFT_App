@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block title %}Suivi Métros — SNCFT{% endblock %}
+{% block content %}
+<style>
+    .suivi-header { background: var(--green); color: white; padding: 40px; text-align: center; }
+    .suivi-header h1 { font-size: 2em; margin-bottom: 10px; }
+    .search-bar { display: flex; gap: 10px; max-width: 500px; margin: 20px auto 0; }
+    .search-bar input {
+        flex: 1; padding: 12px 18px; border-radius: 8px; border: none;
+        font-size: 0.95em; outline: none;
+    }
+    .search-bar button {
+        padding: 12px 24px; background: var(--orange); color: white;
+        border: none; border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
+    .trains-grid {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 20px; padding: 40px; max-width: 1200px; margin: 0 auto;
+    }
+    .train-card {
+        background: white; border-radius: 14px; padding: 25px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.07); border-top: 5px solid var(--green);
+        transition: transform 0.2s;
+    }
+    .train-card:hover { transform: translateY(-5px); }
+    .train-card.EN_RETARD { border-top-color: #f59e0b; }
+    .train-card.ANNULE    { border-top-color: #ef4444; opacity: 0.8; }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
+    .card-num { font-size: 1.3em; font-weight: 800; color: var(--green-dark); }
+    .badge-statut { padding: 4px 12px; border-radius: 20px; font-size: 0.8em; font-weight: 700; }
+    .badge-A_L_HEURE { background: #d1fae5; color: #065f46; }
+    .badge-EN_RETARD  { background: #fef3c7; color: #92400e; }
+    .badge-ANNULE     { background: #fee2e2; color: #991b1b; }
+    .card-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; color: #374151; font-size: 0.92em; }
+    .card-row span { color: var(--gray); }
+    .vitesse-box {
+        background: var(--bg); border-radius: 10px; padding: 12px;
+        text-align: center; margin-top: 15px;
+    }
+    .vitesse-val { font-size: 1.8em; font-weight: 800; color: var(--orange); }
+    .retard-badge {
+        display: inline-block; background: #fef3c7; color: #92400e;
+        padding: 4px 10px; border-radius: 20px; font-size: 0.8em; margin-top: 8px;
+    }
+    .no-result { text-align: center; padding: 60px; color: var(--gray); font-size: 1.1em; }
+</style>
+
+<div class="suivi-header">
+    <h1>📍 Suivi du Réseau en Direct</h1>
+    <p>Consultez le statut de tous les métros du Sahel</p>
+    <form method="get" class="search-bar">
+        <input type="text" name="q" value="{{ query }}" placeholder="Rechercher par numéro ou gare...">
+        <button type="submit">🔍 Rechercher</button>
+    </form>
+</div>
+
+<div class="trains-grid">
+    {% for train in trains %}
+    <div class="train-card {{ train.statut }}">
+        <div class="card-header">
+            <span class="card-num">🚆 Métro {{ train.numero }}</span>
+            <span class="badge-statut badge-{{ train.statut }}">{{ train.get_statut_display }}</span>
+        </div>
+        <div class="card-row">🏁 <span>Départ :</span> <strong>{{ train.get_gare_depart_display }}</strong></div>
+        <div class="card-row">📍 <span>Arrivée :</span> <strong>{{ train.get_gare_arrivee_display }}</strong></div>
+        <div class="card-row">👨‍✈️ <span>Chauffeur :</span> {{ train.chauffeur.nom|default:"Non assigné" }}</div>
+        {% if train.retard_minutes > 0 %}
+        <span class="retard-badge">⚠️ Retard : +{{ train.retard_minutes }} min</span>
+        {% endif %}
+        <div class="vitesse-box">
+            <div class="vitesse-val">{{ train.vitesse }} <small style="font-size:0.5em; color:var(--gray);">km/h</small></div>
+            <div style="color:var(--gray); font-size:0.8em;">Vitesse actuelle</div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="no-result" style="grid-column: 1/-1;">
+        🚫 Aucun métro trouvé{% if query %} pour "{{ query }}"{% endif %}.
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

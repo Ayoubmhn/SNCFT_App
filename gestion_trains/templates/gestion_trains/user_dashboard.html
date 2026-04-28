@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% block title %}Mon Compte — SNCFT{% endblock %}
+{% block content %}
+<style>
+    .dash-header { background: linear-gradient(135deg, #003d29, #005b3e); color: white; padding: 40px; }
+    .dash-header h1 { font-size: 1.8em; margin-bottom: 5px; }
+    .dash-header p { opacity: 0.8; }
+    .dash-body { max-width: 1200px; margin: 0 auto; padding: 40px; }
+    .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    @media(max-width:768px){ .dash-grid { grid-template-columns: 1fr; } }
+
+    .panel { background: white; border-radius: 14px; padding: 25px; box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+    .panel h2 { font-size: 1.15em; color: var(--green-dark); margin-bottom: 18px;
+                padding-bottom: 10px; border-bottom: 2px solid var(--bg); }
+
+    .train-row { display: flex; justify-content: space-between; align-items: center;
+                 padding: 12px 0; border-bottom: 1px solid #f3f4f6; }
+    .train-row:last-child { border: none; }
+    .train-row .info { font-size: 0.9em; color: var(--gray); }
+    .badge-sm { padding: 3px 10px; border-radius: 20px; font-size: 0.78em; font-weight: 700; }
+    .badge-A_L_HEURE { background: #d1fae5; color: #065f46; }
+    .badge-EN_RETARD  { background: #fef3c7; color: #92400e; }
+    .badge-ANNULE     { background: #fee2e2; color: #991b1b; }
+
+    .actu-item { padding: 12px 0; border-bottom: 1px solid #f3f4f6; }
+    .actu-item:last-child { border: none; }
+    .actu-item h4 { font-size: 0.95em; margin-bottom: 4px; }
+    .actu-item p  { color: var(--gray); font-size: 0.85em; }
+
+    .stat-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 30px; }
+    .stat-card  { background: white; border-radius: 12px; padding: 20px; text-align: center;
+                  box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    .stat-num   { font-size: 2em; font-weight: 800; color: var(--green); }
+    .stat-label { color: var(--gray); font-size: 0.85em; }
+</style>
+
+<div class="dash-header">
+    <h1>👋 Bonjour, {{ user.username }} !</h1>
+    <p>Votre espace voyageur SNCFT Métro du Sahel</p>
+</div>
+
+<div class="dash-body">
+    <!-- STATS -->
+    {% with total=trains|length %}
+    <div class="stat-cards">
+        <div class="stat-card">
+            <div class="stat-num">{{ trains|length }}</div>
+            <div class="stat-label">Métros en service</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num">{{ actualites|length }}</div>
+            <div class="stat-label">Actualités récentes</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num">🟢</div>
+            <div class="stat-label">Réseau actif</div>
+        </div>
+    </div>
+    {% endwith %}
+
+    <div class="dash-grid">
+        <!-- TRAINS -->
+        <div class="panel">
+            <h2>🚆 État des Métros</h2>
+            {% for train in trains %}
+            <div class="train-row">
+                <div>
+                    <strong>Métro {{ train.numero }}</strong>
+                    <div class="info">{{ train.get_gare_depart_display }} ➔ {{ train.get_gare_arrivee_display }}</div>
+                    {% if train.retard_minutes > 0 %}
+                    <div class="info" style="color:#f59e0b;">⚠️ +{{ train.retard_minutes }} min de retard</div>
+                    {% endif %}
+                </div>
+                <span class="badge-sm badge-{{ train.statut }}">{{ train.get_statut_display }}</span>
+            </div>
+            {% empty %}
+            <p style="color:var(--gray);">Aucun métro disponible.</p>
+            {% endfor %}
+            <div style="margin-top:15px;">
+                <a href="{% url 'suivi_trains' %}" class="btn btn-primary btn-sm">Voir tout →</a>
+            </div>
+        </div>
+
+        <!-- ACTUALITÉS -->
+        <div class="panel">
+            <h2>📢 Dernières Actualités</h2>
+            {% for actu in actualites %}
+            <div class="actu-item">
+                <h4>{{ actu.titre }}</h4>
+                <p>{{ actu.contenu|truncatechars:100 }}</p>
+                <small style="color:#9ca3af;">{{ actu.date_publication|date:"d/m/Y H:i" }}</small>
+            </div>
+            {% empty %}
+            <p style="color:var(--gray);">Aucune actualité.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- LIENS RAPIDES -->
+    <div style="margin-top:30px; display:flex; gap:15px; flex-wrap:wrap;">
+        <a href="{% url 'suivi_trains' %}" class="btn btn-primary">📍 Suivi en direct</a>
+        <a href="{% url 'chat_public' %}" class="btn btn-orange">💬 Chat communautaire</a>
+    </div>
+</div>
+{% endblock %}
