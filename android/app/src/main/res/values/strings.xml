@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SNCFT Métro Sahel</string>
+    <string name="app_sous_titre">Ligne Mahdia ↔ Sousse · projet étudiant non officiel</string>
+    <string name="desc_logo">Logo SNCFT Métro Sahel</string>
+
+    <!-- Connexion -->
+    <string name="titre_connexion">Connexion</string>
+    <string name="connexion_sous_titre">Connectez-vous pour réserver vos trajets et payer avec votre wallet.</string>
+    <string name="lbl_email">Email</string>
+    <string name="hint_email">ex. amine.hamdi@gmail.com</string>
+    <string name="lbl_mdp">Mot de passe</string>
+    <string name="hint_mdp">8 caractères minimum</string>
+    <string name="cb_afficher_mdp">Afficher le mot de passe</string>
+    <string name="btn_se_connecter">Se connecter</string>
+    <string name="pas_de_compte">Pas encore de compte ?</string>
+    <string name="btn_creer_compte">Créer un compte</string>
+    <string name="err_email">Adresse email invalide</string>
+    <string name="err_mdp_vide">Saisissez votre mot de passe</string>
+    <string name="err_identifiants">Email ou mot de passe incorrect.</string>
+
+    <!-- Inscription -->
+    <string name="titre_inscription">Créer un compte</string>
+    <string name="inscription_sous_titre">Votre wallet et votre carnet sont liés à ce compte.</string>
+    <string name="lbl_nom">Nom complet</string>
+    <string name="hint_nom">ex. Amine Hamdi</string>
+    <string name="lbl_mdp_confirmation">Confirmer le mot de passe</string>
+    <string name="aide_mdp">Au moins 8 caractères, dont une lettre et un chiffre.</string>
+    <string name="btn_inscrire">Créer mon compte</string>
+    <string name="deja_compte">J’ai déjà un compte</string>
+    <string name="err_nom">Saisissez votre nom (2 caractères minimum)</string>
+    <string name="err_mdp_regle">8 caractères minimum, avec une lettre et un chiffre</string>
+    <string name="err_mdp_confirmation">Les mots de passe ne correspondent pas</string>
+    <string name="err_email_pris">Un compte existe déjà avec cet email</string>
+    <string name="bienvenue">Bienvenue, %1$s !</string>
+
+    <!-- Session -->
+    <string name="bonjour">Bonjour, %1$s</string>
+    <string name="desc_deconnexion">Se déconnecter</string>
+    <string name="dialog_deconnexion_titre">Se déconnecter ?</string>
+    <string name="dialog_deconnexion_message">Vos trajets et votre wallet restent enregistrés sur ce téléphone.</string>
+    <string name="btn_deconnexion">Se déconnecter</string>
+
+    <!-- Wallet -->
+    <string name="btn_mon_wallet">Mon wallet</string>
+    <string name="btn_wallet_solde">Mon wallet · %1$s</string>
+    <string name="titre_wallet">Mon wallet</string>
+    <string name="wallet_solde">Solde disponible</string>
+    <string name="wallet_nom">Wallet Métro Sahel</string>
+    <string name="recharge_rapide">Recharge rapide</string>
+    <string name="recharge_5">+5 DT</string>
+    <string name="recharge_10">+10 DT</string>
+    <string name="recharge_20">+20 DT</string>
+    <string name="titre_recharge">Autre montant</string>
+    <string name="lbl_montant">Montant (DT)</string>
+    <string name="hint_montant">ex. 12,500</string>
+    <string name="lbl_moyen">Moyen de paiement</string>
+    <string name="btn_recharger">Recharger</string>
+    <string name="titre_historique">Historique</string>
+    <string name="historique_vide">Aucune opération pour l’instant.</string>
+    <string name="err_montant">Montant entre 0,001 et 200,000 DT, 3 décimales au plus</string>
+    <string name="err_moyen">Choisissez un moyen de paiement.</string>
+    <string name="recharge_ok">Wallet rechargé de %1$s.</string>
+    <string name="libelle_recharge">Recharge · %1$s</string>
+    <string name="libelle_achat">Trajet %1$s → %2$s</string>
+    <string name="libelle_modif">Modification · %1$s → %2$s</string>
+    <string name="libelle_remboursement">Remboursement · %1$s → %2$s</string>
+    <string-array name="moyens_paiement">
+        <item>Choisir un moyen</item>
+        <item>D17</item>
+        <item>Flouci</item>
+        <item>Carte bancaire</item>
+        <item>Espèces au guichet</item>
+    </string-array>
+
+    <!-- Paiement dans le récapitulatif -->
+    <string name="solde_apres">Wallet : %1$s → %2$s après paiement</string>
+    <string name="solde_rembourse">Wallet : %1$s → %2$s (remboursement de la différence)</string>
+    <string name="solde_insuffisant">Solde insuffisant : %1$s disponible, il manque %2$s.</string>
+    <string name="btn_payer">Payer %1$s et enregistrer</string>
+    <string name="btn_recharger_wallet">Recharger le wallet</string>
+    <string name="paiement_ok">Paiement de %1$s effectué. Trajet enregistré.</string>
+
+    <!-- Accueil -->
+    <string name="depense_mois">Dépensé en %1$s</string>
+    <string name="unite_trajets">trajets</string>
+    <string name="unite_co2">CO₂ évité</string>
+    <string name="unite_metro">en métro</string>
+    <string name="conseil_titre">Conseil abonnement</string>
+    <string name="conseil_reste">Abonnement étudiant mensuel : %1$s. Encore %2$s de tickets ce mois-ci et l’abonnement devient plus rentable.</string>
+    <string name="conseil_atteint">Vos tickets du mois (%1$s) dépassent l’abonnement étudiant mensuel (%2$s) : l’abonnement serait plus rentable.</string>
+    <string name="btn_nouveau_trajet">Nouveau trajet</string>
+    <string name="btn_mon_carnet">Mon carnet de trajets</string>
+    <string name="btn_horaires">Horaires officiels SNCFT</string>
+    <string name="url_sncft">https://www.sncft.com.tn</string>
+
+    <!-- Formulaire -->
+    <string name="titre_nouveau">Nouveau trajet</string>
+    <string name="titre_modifier">Modifier le trajet</string>
+    <string name="form_sous_titre">Le prix est calculé selon le nombre de gares.</string>
+    <string name="lbl_depart">Gare de départ</string>
+    <string name="lbl_arrivee">Gare d’arrivée</string>
+    <string name="lbl_type">Type de billet</string>
+    <string name="rb_simple">Aller simple</string>
+    <string name="rb_retour">Aller-retour</string>
+    <string name="lbl_date">Date</string>
+    <string name="lbl_heure">Heure</string>
+    <string name="sw_prevenir">Prévenir un proche à l’arrivée</string>
+    <string name="lbl_telephone">Téléphone du proche</string>
+    <string name="hint_telephone">8 chiffres, ex. 22 456 789</string>
+    <string name="cb_habituel">Trajet habituel</string>
+    <string name="btn_reset">Réinitialiser</string>
+    <string name="btn_recap">Récapitulatif</string>
+
+    <!-- Erreurs -->
+    <string name="err_depart">Choisissez une gare de départ.</string>
+    <string name="err_arrivee">Choisissez une gare d’arrivée.</string>
+    <string name="err_meme_gare">Les gares de départ et d’arrivée doivent être différentes.</string>
+    <string name="err_type">Choisissez un type de billet.</string>
+    <string name="err_telephone">Numéro à 8 chiffres attendu</string>
+    <string name="aucune_application">Aucune application ne peut traiter cette demande.</string>
+    <string name="trajet_introuvable">Ce trajet n’existe plus.</string>
+
+    <!-- Récapitulatif -->
+    <string name="titre_recap">Votre trajet</string>
+    <string name="trajet_fleche">%1$s → %2$s</string>
+    <string name="pill_habituel">Habituel</string>
+    <string name="lbl_date_heure">Date et heure</string>
+    <string name="lbl_gares">Gares parcourues</string>
+    <string name="lbl_tarif">Tarif</string>
+    <string name="lbl_duree">Durée estimée</string>
+    <string name="lbl_co2">CO₂ évité vs voiture</string>
+    <string name="lbl_total">Total</string>
+    <string name="date_heure">%1$s · %2$s</string>
+    <string name="tarif_fois_deux">%1$s × 2</string>
+    <string name="duree_min">≈ %1$d min</string>
+    <string name="co2_kg">≈ %1$s</string>
+    <string name="btn_enregistrer">Enregistrer dans le carnet</string>
+    <string name="btn_mettre_a_jour">Mettre à jour le trajet</string>
+    <string name="btn_modifier">Modifier</string>
+    <string name="btn_gare">Gare</string>
+    <string name="btn_prevenir">Prévenir</string>
+    <string name="btn_partager">Partager</string>
+    <string name="choisir_application">Partager le trajet avec…</string>
+    <string name="partage_texte">Je prends le métro %1$s → %2$s le %3$s à %4$s (%5$s, %6$s).</string>
+    <string name="sms_texte">Je prends le métro de %1$s à %2$s à %3$s. Arrivée prévue vers %4$s.</string>
+    <string name="prevenir_inactif">Activez « Prévenir un proche » dans le formulaire pour envoyer un SMS.</string>
+    <string name="recherche_gare">Gare %1$s, Tunisie</string>
+    <string name="trajet_enregistre">Trajet enregistré dans le carnet.</string>
+    <string name="trajet_mis_a_jour">Trajet mis à jour.</string>
+
+    <!-- Carnet -->
+    <string name="titre_carnet">Mon carnet</string>
+    <string name="total_enregistre">Total enregistré · %1$s</string>
+    <string name="item_details">%1$s · %2$s · %3$s</string>
+    <string name="btn_supprimer">Supprimer</string>
+    <string name="btn_ajouter">Ajouter un trajet</string>
+    <string name="vide_titre">Aucun trajet enregistré</string>
+    <string name="vide_texte">Ajoutez votre premier trajet pour suivre vos dépenses.</string>
+    <string name="desc_vide">Illustration d’un ticket</string>
+    <string name="dialog_titre">Supprimer ce trajet ?</string>
+    <string name="dialog_message">%1$s\n%2$s · %3$s\n%2$s seront remboursés sur votre wallet.</string>
+    <string name="dialog_annuler">Annuler</string>
+    <string name="dialog_supprimer">Supprimer</string>
+    <string name="trajet_supprime">Trajet supprimé, %1$s remboursés.</string>
+
+    <plurals name="nb_trajets">
+        <item quantity="one">%d trajet</item>
+        <item quantity="other">%d trajets</item>
+    </plurals>
+
+    <!-- Ligne Mahdia ↔ Sousse Bab Jedid : 24 gares dans l’ordre.
+         La première entrée sert de valeur d’attente refusée à la validation. -->
+    <string-array name="gares">
+        <item>Choisir une gare</item>
+        <item>Mahdia</item>
+        <item>Ezzahra</item>
+        <item>Borj El Arif</item>
+        <item>Mahdia Z. Touristique</item>
+        <item>Bekalta</item>
+        <item>Teboulba Z. Ind.</item>
+        <item>Moknine</item>
+        <item>Moknine Grace</item>
+        <item>Ksar Hellal</item>
+        <item>Ksar Hellal Z. Ind.</item>
+        <item>Sayada</item>
+        <item>Lamta</item>
+        <item>Bouhjar</item>
+        <item>Khniss-Bembla</item>
+        <item>Frina</item>
+        <item>La Faculté</item>
+        <item>La Faculté Sud</item>
+        <item>Monastir</item>
+        <item>L’Aéroport</item>
+        <item>Sahline Sabkha</item>
+        <item>Sahline Ville</item>
+        <item>Sousse Zone Ind.</item>
+        <item>Sousse Moh. V</item>
+        <item>Sousse Bab Jedid</item>
+    </string-array>
+</resources>

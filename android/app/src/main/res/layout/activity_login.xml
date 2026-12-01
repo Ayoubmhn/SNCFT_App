@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écran 0 · Connexion (écran de lancement) -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fond"
+    android:fillViewport="true"
+    tools:context=".LoginActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/marge_ecran">
+
+        <!-- Bandeau navy (le padding haut reçoit la barre d’état) -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/header"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@color/navy"
+            android:paddingStart="@dimen/marge_ecran"
+            android:paddingTop="32dp"
+            android:paddingEnd="@dimen/marge_ecran"
+            android:paddingBottom="28dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/iv_logo"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:background="@drawable/bg_logo"
+                android:contentDescription="@string/desc_logo"
+                android:padding="14dp"
+                android:src="@drawable/ic_tram"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tv_app"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/app_name"
+                android:textColor="@color/surface"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/iv_logo" />
+
+            <TextView
+                android:id="@+id/tv_sous_titre"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/app_sous_titre"
+                android:textColor="@color/navy_texte_doux"
+                android:textSize="@dimen/texte_petit"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_app" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Carte du formulaire, qui chevauche le bandeau -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/carte_login"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/marge_ecran"
+            android:layout_marginTop="@dimen/marge_ecran"
+            android:layout_marginEnd="@dimen/marge_ecran"
+            android:background="@drawable/bg_carte"
+            android:padding="20dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/header">
+
+            <TextView
+                android:id="@+id/tv_titre"
+                style="@style/TitreEcran"
+                android:text="@string/titre_connexion"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tv_texte"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/connexion_sous_titre"
+                android:textColor="@color/secondaire"
+                android:textSize="@dimen/texte_libelle"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_titre" />
+
+            <TextView
+                android:id="@+id/lbl_email"
+                style="@style/Libelle"
+                android:layout_marginTop="@dimen/marge_bloc"
+                android:labelFor="@id/et_email"
+                android:text="@string/lbl_email"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_texte" />
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/et_email"
+                style="@style/ChampFormulaire"
+                android:autofillHints="emailAddress"
+                android:drawableStart="@drawable/ic_mail"
+                android:drawablePadding="10dp"
+                android:hint="@string/hint_email"
+                android:inputType="textEmailAddress"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/lbl_email" />
+
+            <TextView
+                android:id="@+id/lbl_mdp"
+                style="@style/Libelle"
+                android:labelFor="@id/et_mdp"
+                android:text="@string/lbl_mdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/et_email" />
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/et_mdp"
+                style="@style/ChampFormulaire"
+                android:autofillHints="password"
+                android:drawableStart="@drawable/ic_lock"
+                android:drawablePadding="10dp"
+                android:hint="@string/hint_mdp"
+                android:imeOptions="actionDone"
+                android:inputType="textPassword"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/lbl_mdp" />
+
+            <CheckBox
+                android:id="@+id/cb_afficher_mdp"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="4dp"
+                android:buttonTint="@color/primaire"
+                android:text="@string/cb_afficher_mdp"
+                android:textColor="@color/secondaire"
+                android:textSize="@dimen/texte_libelle"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/et_mdp" />
+
+            <!-- Erreur globale : ne dit pas si c’est l’email ou le mot de passe qui est faux -->
+            <TextView
+                android:id="@+id/tv_erreur_login"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_alerte"
+                android:padding="10dp"
+                android:text="@string/err_identifiants"
+                android:textColor="@color/rouge"
+                android:textSize="@dimen/texte_libelle"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/cb_afficher_mdp"
+                tools:visibility="visible" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_se_connecter"
+                style="@style/BoutonPrincipal"
+                android:layout_marginTop="12dp"
+                android:text="@string/btn_se_connecter"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_erreur_login"
+                app:layout_goneMarginTop="12dp" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView
+            android:id="@+id/tv_pas_de_compte"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:text="@string/pas_de_compte"
+            android:textColor="@color/secondaire"
+            android:textSize="@dimen/texte_libelle"
+            app:layout_constraintEnd_toEndOf="@id/carte_login"
+            app:layout_constraintStart_toStartOf="@id/carte_login"
+            app:layout_constraintTop_toBottomOf="@id/carte_login" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_creer_compte"
+            style="@style/BoutonContour"
+            android:layout_marginTop="8dp"
+            android:drawableStart="@drawable/ic_person"
+            android:text="@string/btn_creer_compte"
+            app:layout_constraintEnd_toEndOf="@id/carte_login"
+            app:layout_constraintStart_toStartOf="@id/carte_login"
+            app:layout_constraintTop_toBottomOf="@id/tv_pas_de_compte" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

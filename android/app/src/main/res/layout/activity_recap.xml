@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écran 3 · Récapitulatif avant enregistrement -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fond"
+    android:fillViewport="true"
+    tools:context=".RecapActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/marge_ecran">
+
+        <TextView
+            android:id="@+id/tv_titre"
+            style="@style/TitreEcran"
+            android:layout_marginTop="8dp"
+            android:text="@string/titre_recap"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/carte_recap"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/marge_bloc"
+            android:background="@drawable/bg_carte"
+            android:padding="@dimen/padding_carte"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_titre">
+
+            <TextView
+                android:id="@+id/tv_trajet"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:textColor="@color/texte"
+                android:textSize="@dimen/texte_trajet"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="Sayada → La Faculté" />
+
+            <TextView
+                android:id="@+id/tv_pill_type"
+                style="@style/Pastille"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_pill_cyan"
+                android:textColor="@color/cyan_texte"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_trajet"
+                tools:text="Aller-retour" />
+
+            <TextView
+                android:id="@+id/tv_pill_habituel"
+                style="@style/Pastille"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_pill_jaune"
+                android:text="@string/pill_habituel"
+                android:textColor="@color/jaune_texte"
+                app:layout_constraintStart_toEndOf="@id/tv_pill_type"
+                app:layout_constraintTop_toTopOf="@id/tv_pill_type" />
+
+            <!-- Ligne 1 : date et heure -->
+            <TextView
+                android:id="@+id/lbl_date_heure"
+                style="@style/RecapLibelle"
+                android:layout_marginTop="8dp"
+                android:text="@string/lbl_date_heure"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_pill_type" />
+
+            <TextView
+                android:id="@+id/tv_date_heure"
+                style="@style/RecapValeur"
+                app:layout_constraintBaseline_toBaselineOf="@id/lbl_date_heure"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:text="30/11/2026 · 07:40" />
+
+            <View
+                android:id="@+id/sep1"
+                style="@style/Separateur"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/lbl_date_heure" />
+
+            <!-- Ligne 2 : gares parcourues -->
+            <TextView
+                android:id="@+id/lbl_gares"
+                style="@style/RecapLibelle"
+                android:text="@string/lbl_gares"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/sep1" />
+
+            <TextView
+                android:id="@+id/tv_gares"
+                style="@style/RecapValeur"
+                app:layout_constraintBaseline_toBaselineOf="@id/lbl_gares"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:text="5" />
+
+            <View
+                android:id="@+id/sep2"
+                style="@style/Separateur"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/lbl_gares" />
+
+            <!-- Ligne 3 : tarif -->
+            <TextView
+                android:id="@+id/lbl_tarif"
+                style="@style/RecapLibelle"
+                android:text="@string/lbl_tarif"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/sep2" />
+
+            <TextView
+                android:id="@+id/tv_tarif"
+                style="@style/RecapValeur"
+                app:layout_constraintBaseline_toBaselineOf="@id/lbl_tarif"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:text="1,200 DT × 2" />
+
+            <View
+                android:id="@+id/sep3"
+                style="@style/Separateur"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/lbl_tarif" />
+
+            <!-- Ligne 4 : durée -->
+            <TextView
+                android:id="@+id/lbl_duree"
+                style="@style/RecapLibelle"
+                android:text="@string/lbl_duree"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/sep3" />
+
+            <TextView
+                android:id="@+id/tv_duree"
+                style="@style/RecapValeur"
+                app:layout_constraintBaseline_toBaselineOf="@id/lbl_duree"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:text="≈ 25 min" />
+
+            <View
+                android:id="@+id/sep4"
+                style="@style/Separateur"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/lbl_duree" />
+
+            <!-- Ligne 5 : CO₂ -->
+            <TextView
+                android:id="@+id/lbl_co2"
+                style="@style/RecapLibelle"
+                android:text="@string/lbl_co2"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/sep4" />
+
+            <TextView
+                android:id="@+id/tv_co2"
+                style="@style/RecapValeur"
+                android:textColor="@color/vert_texte"
+                app:layout_constraintBaseline_toBaselineOf="@id/lbl_co2"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:text="≈ 2,8 kg" />
+
+            <View
+                android:id="@+id/sep5"
+                style="@style/Separateur"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/lbl_co2" />
+
+            <!-- Total -->
+            <TextView
+                android:id="@+id/lbl_total"
+                style="@style/RecapLibelle"
+                android:layout_marginTop="4dp"
+                android:text="@string/lbl_total"
+                android:textColor="@color/texte"
+                android:textSize="@dimen/texte_corps"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/sep5" />
+
+            <TextView
+                android:id="@+id/tv_total"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/texte"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                app:layout_constraintBaseline_toBaselineOf="@id/lbl_total"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:text="2,400 DT" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Solde du wallet avant / après paiement, ou solde insuffisant -->
+        <TextView
+            android:id="@+id/tv_solde_info"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:drawablePadding="8dp"
+            android:gravity="center_vertical"
+            android:textColor="@color/secondaire"
+            android:textSize="@dimen/texte_libelle"
+            app:drawableStartCompat="@drawable/ic_wallet"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/carte_recap"
+            tools:text="Wallet : 15,000 DT → 12,600 DT après paiement" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_enregistrer"
+            style="@style/BoutonPrincipal"
+            android:layout_marginTop="12dp"
+            android:text="@string/btn_enregistrer"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_solde_info"
+            tools:text="Payer 2,400 DT et enregistrer" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_milieu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.5" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_modifier"
+            style="@style/BoutonSecondaire"
+            android:layout_marginTop="@dimen/ecart_boutons"
+            android:layout_marginEnd="5dp"
+            android:drawableStart="@drawable/ic_edit"
+            android:text="@string/btn_modifier"
+            app:layout_constraintEnd_toStartOf="@id/gl_milieu"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btn_enregistrer" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_gare"
+            style="@style/BoutonSecondaire"
+            android:layout_marginStart="5dp"
+            android:drawableStart="@drawable/ic_place"
+            android:text="@string/btn_gare"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/gl_milieu"
+            app:layout_constraintTop_toTopOf="@id/btn_modifier" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_prevenir"
+            style="@style/BoutonSecondaire"
+            android:layout_marginTop="@dimen/ecart_boutons"
+            android:layout_marginEnd="5dp"
+            android:drawableStart="@drawable/ic_sms"
+            android:text="@string/btn_prevenir"
+            app:layout_constraintEnd_toStartOf="@id/gl_milieu"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btn_modifier" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_partager"
+            style="@style/BoutonSecondaire"
+            android:layout_marginStart="5dp"
+            android:drawableStart="@drawable/ic_share"
+            android:text="@string/btn_partager"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/gl_milieu"
+            app:layout_constraintTop_toTopOf="@id/btn_prevenir" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

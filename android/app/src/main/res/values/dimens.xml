@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="marge_ecran">16dp</dimen>
+    <dimen name="marge_bloc">16dp</dimen>
+    <dimen name="marge_libelle">14dp</dimen>
+    <dimen name="marge_petite">6dp</dimen>
+    <dimen name="padding_carte">16dp</dimen>
+    <dimen name="rayon_carte">16dp</dimen>
+    <dimen name="rayon_champ">12dp</dimen>
+    <dimen name="hauteur_champ">52dp</dimen>
+    <dimen name="hauteur_bouton">52dp</dimen>
+    <dimen name="ecart_boutons">10dp</dimen>
+    <dimen name="logo">56dp</dimen>
+
+    <dimen name="texte_titre">24sp</dimen>
+    <dimen name="texte_total">32sp</dimen>
+    <dimen name="texte_trajet">20sp</dimen>
+    <dimen name="texte_corps">16sp</dimen>
+    <dimen name="texte_libelle">14sp</dimen>
+    <dimen name="texte_petit">13sp</dimen>
+</resources>

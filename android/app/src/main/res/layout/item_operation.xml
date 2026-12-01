@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ligne de l’historique du wallet -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="12dp"
+    android:paddingBottom="12dp">
+
+    <ImageView
+        android:id="@+id/iv_op"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:background="@drawable/bg_rond_vert"
+        android:importantForAccessibility="no"
+        android:padding="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:src="@drawable/ic_add" />
+
+    <TextView
+        android:id="@+id/tv_op_libelle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="8dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/texte"
+        android:textSize="@dimen/texte_libelle"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/tv_op_montant"
+        app:layout_constraintStart_toEndOf="@id/iv_op"
+        app:layout_constraintTop_toTopOf="@id/iv_op"
+        tools:text="Recharge · D17" />
+
+    <TextView
+        android:id="@+id/tv_op_date"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textColor="@color/secondaire"
+        android:textSize="@dimen/texte_petit"
+        app:layout_constraintEnd_toEndOf="@id/tv_op_libelle"
+        app:layout_constraintStart_toStartOf="@id/tv_op_libelle"
+        app:layout_constraintTop_toBottomOf="@id/tv_op_libelle"
+        tools:text="01/12/2026 · 07:20" />
+
+    <TextView
+        android:id="@+id/tv_op_montant"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="@dimen/texte_corps"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/iv_op"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/iv_op"
+        tools:text="+20,000 DT"
+        tools:textColor="@color/vert_texte" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,4 @@
+// Fichier de build racine : les modules déclarent eux-mêmes leurs plugins.
+plugins {
+    alias(libs.plugins.android.application) apply false
+}

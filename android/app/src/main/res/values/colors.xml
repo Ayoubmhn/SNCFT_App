@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palette SNCFT Métro Sahel -->
+    <color name="navy">#0B1E3D</color>
+    <color name="navy_texte_doux">#A9B6CC</color>
+    <color name="primaire">#2D7DD2</color>
+    <color name="primaire_presse">#1A4A8A</color>
+    <color name="primaire_fond">#E8F1FB</color>
+    <color name="cyan">#00B4D8</color>
+    <color name="cyan_fond">#DDF5FA</color>
+    <color name="cyan_texte">#00738A</color>
+    <color name="vert">#06D6A0</color>
+    <color name="vert_texte">#05895F</color>
+    <color name="rouge">#D93A60</color>
+    <color name="rouge_fond">#FDEBEF</color>
+    <color name="jaune_fond">#FFF3D1</color>
+    <color name="jaune_texte">#8A5D00</color>
+
+    <!-- Surfaces et textes -->
+    <color name="fond">#F0F4F8</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_pressee">#EEF2F7</color>
+    <color name="texte">#111827</color>
+    <color name="secondaire">#5B6474</color>
+    <color name="bordure">#E2E7EE</color>
+    <color name="piste">#E6EBF2</color>
+</resources>

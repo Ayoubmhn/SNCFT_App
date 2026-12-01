@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- En-tête de la ListView du wallet : solde, recharges rapides, formulaire de recharge -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="@dimen/marge_ecran"
+    android:paddingBottom="8dp">
+
+    <TextView
+        android:id="@+id/tv_titre"
+        style="@style/TitreEcran"
+        android:layout_marginTop="8dp"
+        android:text="@string/titre_wallet"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Carte du wallet -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/carte_wallet"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_wallet"
+        android:padding="20dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_titre">
+
+        <TextView
+            android:id="@+id/tv_wallet_nom"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/wallet_nom"
+            android:textColor="@color/surface"
+            android:textSize="@dimen/texte_libelle"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/iv_wallet_logo"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/iv_wallet_logo"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_tram"
+            app:tint="@color/cyan"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_solde_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="@string/wallet_solde"
+            android:textColor="@color/navy_texte_doux"
+            android:textSize="@dimen/texte_libelle"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_wallet_nom" />
+
+        <TextView
+            android:id="@+id/tv_solde"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:textColor="@color/surface"
+            android:textSize="34sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_solde_label"
+            tools:text="12,600 DT" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Recharges rapides : trois boutons de même largeur (chaîne horizontale) -->
+    <TextView
+        android:id="@+id/lbl_rapide"
+        style="@style/Libelle"
+        android:layout_marginTop="@dimen/marge_bloc"
+        android:text="@string/recharge_rapide"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/carte_wallet" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_plus5"
+        style="@style/BoutonContour"
+        android:layout_marginTop="@dimen/marge_petite"
+        android:layout_marginEnd="5dp"
+        android:text="@string/recharge_5"
+        app:layout_constraintEnd_toStartOf="@id/btn_plus10"
+        app:layout_constraintHorizontal_chainStyle="spread"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/lbl_rapide" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_plus10"
+        style="@style/BoutonContour"
+        android:layout_marginStart="5dp"
+        android:layout_marginEnd="5dp"
+        android:text="@string/recharge_10"
+        app:layout_constraintEnd_toStartOf="@id/btn_plus20"
+        app:layout_constraintStart_toEndOf="@id/btn_plus5"
+        app:layout_constraintTop_toTopOf="@id/btn_plus5" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_plus20"
+        style="@style/BoutonContour"
+        android:layout_marginStart="5dp"
+        android:text="@string/recharge_20"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/btn_plus10"
+        app:layout_constraintTop_toTopOf="@id/btn_plus5" />
+
+    <!-- Formulaire : autre montant -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/carte_recharge"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/marge_bloc"
+        android:background="@drawable/bg_carte"
+        android:padding="@dimen/padding_carte"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btn_plus5">
+
+        <TextView
+            android:id="@+id/tv_titre_recharge"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/titre_recharge"
+            android:textColor="@color/texte"
+            android:textSize="@dimen/texte_corps"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/lbl_montant"
+            style="@style/Libelle"
+            android:labelFor="@id/et_montant"
+            android:text="@string/lbl_montant"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_titre_recharge" />
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/et_montant"
+            style="@style/ChampFormulaire"
+            android:hint="@string/hint_montant"
+            android:importantForAutofill="no"
+            android:inputType="numberDecimal"
+            android:digits="0123456789,."
+            android:maxLength="7"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/lbl_montant" />
+
+        <TextView
+            android:id="@+id/lbl_moyen"
+            style="@style/Libelle"
+            android:labelFor="@id/sp_moyen"
+            android:text="@string/lbl_moyen"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/et_montant" />
+
+        <Spinner
+            android:id="@+id/sp_moyen"
+            style="@style/ChampListe"
+            android:entries="@array/moyens_paiement"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/lbl_moyen" />
+
+        <TextView
+            android:id="@+id/tv_erreur_moyen"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/err_moyen"
+            android:textColor="@color/rouge"
+            android:textSize="@dimen/texte_petit"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/sp_moyen" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_recharger"
+            style="@style/BoutonPrincipal"
+            android:layout_marginTop="@dimen/marge_bloc"
+            android:text="@string/btn_recharger"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_erreur_moyen"
+            app:layout_goneMarginTop="@dimen/marge_bloc" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <TextView
+        android:id="@+id/tv_titre_historique"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="@string/titre_historique"
+        android:textColor="@color/texte"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/carte_recharge" />
+
+    <TextView
+        android:id="@+id/tv_historique_vide"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/historique_vide"
+        android:textColor="@color/secondaire"
+        android:textSize="@dimen/texte_libelle"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_titre_historique" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écran 1 · Accueil : en-tête, total du mois, conseil abonnement, menu -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fond"
+    android:fillViewport="true"
+    tools:context=".MainActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/marge_ecran">
+
+        <!-- En-tête navy (le padding haut reçoit la hauteur de la barre d’état) -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/header"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@color/navy"
+            android:paddingStart="@dimen/marge_ecran"
+            android:paddingTop="20dp"
+            android:paddingEnd="@dimen/marge_ecran"
+            android:paddingBottom="24dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/iv_logo"
+                android:layout_width="@dimen/logo"
+                android:layout_height="@dimen/logo"
+                android:background="@drawable/bg_logo"
+                android:contentDescription="@string/desc_logo"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_tram"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tv_app"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:text="@string/app_name"
+                android:textColor="@color/surface"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toTopOf="@id/tv_sous_titre"
+                app:layout_constraintEnd_toStartOf="@id/btn_deconnexion"
+                app:layout_constraintStart_toEndOf="@id/iv_logo"
+                app:layout_constraintTop_toTopOf="@id/iv_logo"
+                app:layout_constraintVertical_chainStyle="packed" />
+
+            <TextView
+                android:id="@+id/tv_sous_titre"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/navy_texte_doux"
+                android:textSize="@dimen/texte_libelle"
+                app:layout_constraintBottom_toBottomOf="@id/iv_logo"
+                app:layout_constraintEnd_toEndOf="@id/tv_app"
+                app:layout_constraintStart_toStartOf="@id/tv_app"
+                app:layout_constraintTop_toBottomOf="@id/tv_app"
+                tools:text="Bonjour, Amine Hamdi" />
+
+            <!-- Déconnexion (icône seule : contentDescription obligatoire) -->
+            <ImageButton
+                android:id="@+id/btn_deconnexion"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/desc_deconnexion"
+                android:src="@drawable/ic_logout"
+                app:layout_constraintBottom_toBottomOf="@id/iv_logo"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/iv_logo" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Carte : total du mois + 3 indicateurs -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/carte_total"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/marge_ecran"
+            android:layout_marginTop="@dimen/marge_ecran"
+            android:layout_marginEnd="@dimen/marge_ecran"
+            android:background="@drawable/bg_carte"
+            android:padding="@dimen/padding_carte"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/header">
+
+            <TextView
+                android:id="@+id/tv_label_mois"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:textColor="@color/secondaire"
+                android:textSize="@dimen/texte_libelle"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="Dépensé en décembre" />
+
+            <TextView
+                android:id="@+id/tv_total_mois"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                android:textColor="@color/texte"
+                android:textSize="@dimen/texte_total"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_label_mois"
+                tools:text="0,000 DT" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/gl_tiers1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.34" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/gl_tiers2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.67" />
+
+            <TextView
+                android:id="@+id/tv_nb_trajets"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:textColor="@color/texte"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@id/gl_tiers1"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_total_mois"
+                tools:text="0" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/unite_trajets"
+                android:textColor="@color/secondaire"
+                android:textSize="@dimen/texte_petit"
+                app:layout_constraintEnd_toEndOf="@id/tv_nb_trajets"
+                app:layout_constraintStart_toStartOf="@id/tv_nb_trajets"
+                app:layout_constraintTop_toBottomOf="@id/tv_nb_trajets" />
+
+            <TextView
+                android:id="@+id/tv_co2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:textColor="@color/texte"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@id/gl_tiers2"
+                app:layout_constraintStart_toStartOf="@id/gl_tiers1"
+                app:layout_constraintTop_toTopOf="@id/tv_nb_trajets"
+                tools:text="0 kg" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/unite_co2"
+                android:textColor="@color/secondaire"
+                android:textSize="@dimen/texte_petit"
+                app:layout_constraintEnd_toEndOf="@id/tv_co2"
+                app:layout_constraintStart_toStartOf="@id/tv_co2"
+                app:layout_constraintTop_toBottomOf="@id/tv_co2" />
+
+            <TextView
+                android:id="@+id/tv_heures"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:textColor="@color/texte"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@id/gl_tiers2"
+                app:layout_constraintTop_toTopOf="@id/tv_nb_trajets"
+                tools:text="0 h" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/unite_metro"
+                android:textColor="@color/secondaire"
+                android:textSize="@dimen/texte_petit"
+                app:layout_constraintEnd_toEndOf="@id/tv_heures"
+                app:layout_constraintStart_toStartOf="@id/tv_heures"
+                app:layout_constraintTop_toBottomOf="@id/tv_heures" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Carte : conseil abonnement -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/carte_conseil"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/marge_ecran"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="@dimen/marge_ecran"
+            android:background="@drawable/bg_carte"
+            android:padding="@dimen/padding_carte"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/carte_total">
+
+            <TextView
+                android:id="@+id/tv_conseil_titre"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:drawablePadding="6dp"
+                android:gravity="center_vertical"
+                android:text="@string/conseil_titre"
+                android:textColor="@color/texte"
+                android:textSize="@dimen/texte_corps"
+                android:textStyle="bold"
+                app:drawableStartCompat="@drawable/ic_bulb"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ProgressBar
+                android:id="@+id/pb_conseil"
+                style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                android:layout_width="0dp"
+                android:layout_height="8dp"
+                android:layout_marginTop="12dp"
+                android:max="100"
+                android:progressDrawable="@drawable/progress_conseil"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_conseil_titre"
+                tools:progress="40" />
+
+            <TextView
+                android:id="@+id/tv_conseil_texte"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:lineSpacingExtra="2dp"
+                android:textColor="@color/secondaire"
+                android:textSize="@dimen/texte_libelle"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/pb_conseil"
+                tools:text="@string/conseil_reste" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Menu -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_nouveau"
+            style="@style/BoutonPrincipal"
+            android:layout_marginStart="@dimen/marge_ecran"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="@dimen/marge_ecran"
+            android:drawableStart="@drawable/ic_add"
+            android:text="@string/btn_nouveau_trajet"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/carte_conseil" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_carnet"
+            style="@style/BoutonContour"
+            android:layout_marginTop="@dimen/ecart_boutons"
+            android:drawableStart="@drawable/ic_list"
+            android:text="@string/btn_mon_carnet"
+            app:layout_constraintEnd_toEndOf="@id/btn_nouveau"
+            app:layout_constraintStart_toStartOf="@id/btn_nouveau"
+            app:layout_constraintTop_toBottomOf="@id/btn_nouveau" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_wallet"
+            style="@style/BoutonContour"
+            android:layout_marginTop="@dimen/ecart_boutons"
+            android:drawableStart="@drawable/ic_wallet"
+            android:text="@string/btn_mon_wallet"
+            app:layout_constraintEnd_toEndOf="@id/btn_nouveau"
+            app:layout_constraintStart_toStartOf="@id/btn_nouveau"
+            app:layout_constraintTop_toBottomOf="@id/btn_carnet"
+            tools:text="Mon wallet · 12,600 DT" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_horaires"
+            style="@style/BoutonSecondaire"
+            android:layout_marginTop="@dimen/ecart_boutons"
+            android:drawableStart="@drawable/ic_globe"
+            android:text="@string/btn_horaires"
+            app:layout_constraintEnd_toEndOf="@id/btn_nouveau"
+            app:layout_constraintStart_toStartOf="@id/btn_nouveau"
+            app:layout_constraintTop_toBottomOf="@id/btn_wallet" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

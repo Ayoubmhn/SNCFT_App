@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écran 0 bis · Inscription -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fond"
+    android:fillViewport="true"
+    tools:context=".InscriptionActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/marge_ecran">
+
+        <TextView
+            android:id="@+id/tv_titre"
+            style="@style/TitreEcran"
+            android:layout_marginTop="8dp"
+            android:text="@string/titre_inscription"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_sous_titre"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/inscription_sous_titre"
+            android:textColor="@color/secondaire"
+            android:textSize="@dimen/texte_libelle"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_titre" />
+
+        <TextView
+            android:id="@+id/lbl_nom"
+            style="@style/Libelle"
+            android:layout_marginTop="@dimen/marge_bloc"
+            android:labelFor="@id/et_nom"
+            android:text="@string/lbl_nom"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_sous_titre" />
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/et_nom"
+            style="@style/ChampFormulaire"
+            android:autofillHints="name"
+            android:drawableStart="@drawable/ic_person"
+            android:drawablePadding="10dp"
+            android:hint="@string/hint_nom"
+            android:inputType="textPersonName|textCapWords"
+            android:maxLength="60"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/lbl_nom" />
+
+        <TextView
+            android:id="@+id/lbl_email"
+            style="@style/Libelle"
+            android:labelFor="@id/et_email"
+            android:text="@string/lbl_email"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/et_nom" />
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/et_email"
+            style="@style/ChampFormulaire"
+            android:autofillHints="emailAddress"
+            android:drawableStart="@drawable/ic_mail"
+            android:drawablePadding="10dp"
+            android:hint="@string/hint_email"
+            android:inputType="textEmailAddress"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/lbl_email" />
+
+        <TextView
+            android:id="@+id/lbl_mdp"
+            style="@style/Libelle"
+            android:labelFor="@id/et_mdp"
+            android:text="@string/lbl_mdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/et_email" />
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/et_mdp"
+            style="@style/ChampFormulaire"
+            android:autofillHints="newPassword"
+            android:drawableStart="@drawable/ic_lock"
+            android:drawablePadding="10dp"
+            android:hint="@string/hint_mdp"
+            android:inputType="textPassword"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/lbl_mdp" />
+
+        <TextView
+            android:id="@+id/tv_aide_mdp"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/aide_mdp"
+            android:textColor="@color/secondaire"
+            android:textSize="@dimen/texte_petit"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/et_mdp" />
+
+        <TextView
+            android:id="@+id/lbl_mdp2"
+            style="@style/Libelle"
+            android:labelFor="@id/et_mdp2"
+            android:text="@string/lbl_mdp_confirmation"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_aide_mdp" />
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/et_mdp2"
+            style="@style/ChampFormulaire"
+            android:autofillHints="newPassword"
+            android:drawableStart="@drawable/ic_lock"
+            android:drawablePadding="10dp"
+            android:imeOptions="actionDone"
+            android:inputType="textPassword"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/lbl_mdp2" />
+
+        <CheckBox
+            android:id="@+id/cb_afficher_mdp"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="4dp"
+            android:buttonTint="@color/primaire"
+            android:text="@string/cb_afficher_mdp"
+            android:textColor="@color/secondaire"
+            android:textSize="@dimen/texte_libelle"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/et_mdp2" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_inscrire"
+            style="@style/BoutonPrincipal"
+            android:layout_marginTop="12dp"
+            android:text="@string/btn_inscrire"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/cb_afficher_mdp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_deja_compte"
+            style="@style/BoutonSecondaire"
+            android:layout_marginTop="@dimen/ecart_boutons"
+            android:text="@string/deja_compte"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btn_inscrire" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Carte wallet en dégradé navy → bleu -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="315"
+        android:endColor="@color/primaire"
+        android:centerColor="@color/primaire_presse"
+        android:startColor="@color/navy" />
+    <corners android:radius="20dp" />
+</shape>
