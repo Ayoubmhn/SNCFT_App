@@ -1,1 +1,1 @@
-# Aucune règle spécifique : la minification est désactivée.
+# Add project specific ProGuard rules here.

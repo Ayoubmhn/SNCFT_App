@@ -18,7 +18,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        tools:src="@drawable/ic_add" />
+        tools:src="@drawable/ic_ajouter" />
 
     <TextView
         android:id="@+id/tv_op_libelle"

@@ -90,12 +90,12 @@
     </style>
 
     <style name="BoutonContour" parent="BoutonBase">
-        <item name="android:background">@drawable/bg_bouton_contour</item>
+        <item name="android:background">@drawable/bg_bouton_secondaire</item>
         <item name="android:textColor">@color/primaire</item>
     </style>
 
     <style name="BoutonSecondaire" parent="BoutonBase">
-        <item name="android:background">@drawable/bg_bouton_secondaire</item>
+        <item name="android:background">@drawable/bg_bouton_neutre</item>
         <item name="android:textColor">@color/texte</item>
     </style>
 

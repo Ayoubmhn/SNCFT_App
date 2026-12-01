@@ -4,7 +4,24 @@ Application Android **Java / XML** (projet étudiant non officiel) pour la ligne
 **connexion obligatoire**, carnet de trajets payés avec un **wallet**. Comptes, trajets et opérations sont stockés dans une base **SQLite** locale.
 
 ## Ouvrir le projet
-Android Studio › **Open** › dossier `MetroCarnet`, puis Sync Gradle (AGP 8.7.3, Gradle 8.9, compileSdk 35, minSdk 24).
+Android Studio › **Open** › dossier `MetroCarnet`, puis Sync Gradle.
+Même modèle que le TP de révision : Gradle Kotlin DSL (`*.gradle.kts`, modèle par défaut d'Android Studio — le code de l'appli est 100 % Java), AGP 9.4.1, Gradle 9.6.0, compileSdk 37, minSdk 24, package `tn.eps.metrocarnet`.
+
+## Architecture
+```
+app/src/main/java/tn/eps/metrocarnet/
+  LoginActivity, InscriptionActivity      connexion / création de compte
+  MainActivity                            accueil (statistiques, menu)
+  TrajetActivity → RecapActivity          formulaire → récapitulatif + paiement
+  CarnetActivity (+ adaptateur interne)   liste SQLite, modifier, supprimer
+  WalletActivity (+ adaptateur interne)   recharges + historique
+  TrajetDbHelper                          SQLiteOpenHelper (utilisateurs, trajets, operations)
+  Trajet, Operation                       modèles
+  Calcul                                  tarifs, durées, CO₂, formats (testé : CalculTest)
+  Securite                                hachage du mot de passe (testé : SecuriteTest)
+  Session                                 utilisateur connecté (SharedPreferences)
+  IntentKeys                              clés EXTRA_ des Intent
+```
 
 ## Correspondance avec les critères
 
@@ -20,7 +37,7 @@ Android Studio › **Open** › dossier `MetroCarnet`, puis Sync Gradle (AGP 8.7
 - Erreur volontairement vague : « Email ou mot de passe incorrect ».
 - Inscription : nom ≥ 2 caractères, email valide et unique, mot de passe ≥ 8 caractères avec une lettre et un chiffre, confirmation identique.
 
-## Règles métier (`Tarif.java`, testées dans `TarifTest`)
+## Règles métier (`Calcul.java`, testées dans `CalculTest`)
 - Gares parcourues = écart entre les positions dans `@array/gares`.
 - Tarif : 1–3 gares = 0,700 DT · 4–7 = 1,200 DT · 8 et plus = 1,800 DT ; × 2 pour un aller-retour.
 - Durée ≈ 4,9 min par gare · CO₂ évité ≈ 0,28 kg par gare et par trajet.

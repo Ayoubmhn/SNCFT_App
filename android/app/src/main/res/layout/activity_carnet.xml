@@ -26,7 +26,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:background="@drawable/bg_carte_navy"
+        android:background="@drawable/bg_carte_sombre"
         android:padding="@dimen/padding_carte"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -130,7 +130,7 @@
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btn_ajouter"
         style="@style/BoutonPrincipal"
-        android:drawableStart="@drawable/ic_add"
+        android:drawableStart="@drawable/ic_ajouter"
         android:text="@string/btn_ajouter"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

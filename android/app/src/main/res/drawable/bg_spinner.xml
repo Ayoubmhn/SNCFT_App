@@ -5,7 +5,7 @@
     <item
         android:width="24dp"
         android:height="24dp"
-        android:drawable="@drawable/ic_arrow_drop_down"
+        android:drawable="@drawable/ic_fleche_bas"
         android:end="12dp"
         android:gravity="end|center_vertical" />
 </layer-list>

@@ -37,7 +37,7 @@
                 android:contentDescription="@string/desc_logo"
                 android:padding="12dp"
                 android:scaleType="fitCenter"
-                android:src="@drawable/ic_tram"
+                android:src="@drawable/ic_train"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -76,7 +76,7 @@
                 android:layout_height="48dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/desc_deconnexion"
-                android:src="@drawable/ic_logout"
+                android:src="@drawable/ic_deconnexion"
                 app:layout_constraintBottom_toBottomOf="@id/iv_logo"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@id/iv_logo" />
@@ -226,7 +226,7 @@
                 android:textColor="@color/texte"
                 android:textSize="@dimen/texte_corps"
                 android:textStyle="bold"
-                app:drawableStartCompat="@drawable/ic_bulb"
+                app:drawableStartCompat="@drawable/ic_ampoule"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -238,7 +238,7 @@
                 android:layout_height="8dp"
                 android:layout_marginTop="12dp"
                 android:max="100"
-                android:progressDrawable="@drawable/progress_conseil"
+                android:progressDrawable="@drawable/progression"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tv_conseil_titre"
@@ -265,7 +265,7 @@
             android:layout_marginStart="@dimen/marge_ecran"
             android:layout_marginTop="20dp"
             android:layout_marginEnd="@dimen/marge_ecran"
-            android:drawableStart="@drawable/ic_add"
+            android:drawableStart="@drawable/ic_ajouter"
             android:text="@string/btn_nouveau_trajet"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -275,7 +275,7 @@
             android:id="@+id/btn_carnet"
             style="@style/BoutonContour"
             android:layout_marginTop="@dimen/ecart_boutons"
-            android:drawableStart="@drawable/ic_list"
+            android:drawableStart="@drawable/ic_liste"
             android:text="@string/btn_mon_carnet"
             app:layout_constraintEnd_toEndOf="@id/btn_nouveau"
             app:layout_constraintStart_toStartOf="@id/btn_nouveau"
